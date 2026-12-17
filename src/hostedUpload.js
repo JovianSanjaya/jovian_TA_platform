@@ -13,20 +13,24 @@ export async function hostedUpload({ file, id, token, api }) {
   const pages = [];
   if (extension === 'png') pages.push(file);
   else {
-    const pdf = await getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
-    if (pdf.numPages > 200) throw new Error('This PDF has more than 200 pages.');
-    for (let number = 1; number <= pdf.numPages; number++) {
-      const page = await pdf.getPage(number);
-      const base = page.getViewport({ scale: 1 });
-      const scale = Math.min(2.4, 4096 / Math.max(base.width, base.height));
-      const viewport = page.getViewport({ scale });
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.round(viewport.width); canvas.height = Math.round(viewport.height);
-      await page.render({ canvasContext: canvas.getContext('2d', { alpha: false }), viewport }).promise;
-      pages.push(await canvasBlob(canvas));
-      page.cleanup();
+    const loadingTask = getDocument({ data: new Uint8Array(await file.arrayBuffer()) });
+    try {
+      const pdf = await loadingTask.promise;
+      if (pdf.numPages > 200) throw new Error('This PDF has more than 200 pages.');
+      for (let number = 1; number <= pdf.numPages; number++) {
+        const page = await pdf.getPage(number);
+        const base = page.getViewport({ scale: 1 });
+        const scale = Math.min(2.4, 4096 / Math.max(base.width, base.height));
+        const viewport = page.getViewport({ scale });
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(viewport.width); canvas.height = Math.round(viewport.height);
+        await page.render({ canvasContext: canvas.getContext('2d', { alpha: false }), viewport }).promise;
+        pages.push(await canvasBlob(canvas));
+        page.cleanup();
+      }
+    } finally {
+      await loadingTask.destroy();
     }
-    await pdf.destroy();
   }
   const slides = [];
   for (let i = 0; i < pages.length; i++) {
