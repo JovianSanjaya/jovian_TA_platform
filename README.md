@@ -20,6 +20,16 @@ PUBLIC_BASE_URL=http://192.168.1.20:3000 npm start
 
 For development, run `npm run dev` for the API and `npx vite` for the frontend in another terminal, then use `http://localhost:5173`.
 
+## Vercel deployment
+
+The Vercel build includes API functions, but it needs two storage connections in the Vercel project:
+
+1. Add an Upstash for Redis integration with a `REDIS_URL` environment variable. Use the same database for Production and Preview only if sharing rooms between deployments is intended.
+2. Add a **public** Vercel Blob store and select **Add a read-write token env var** so `BLOB_READ_WRITE_TOKEN` is available to the upload function.
+3. Redeploy after connecting both stores.
+
+The hosted version renders PDFs in the presenter's browser and uploads the slide images directly to Blob. It accepts PDF and PNG. Export a PowerPoint deck to PDF before uploading it to the hosted version. The local Node server continues to accept PPT and PPTX through LibreOffice.
+
 ## Current scope
 
 The app mirrors uploaded slides and pen annotations, rather than arbitrary desktop windows. Slides are rendered as high-resolution PNG images. Rooms and annotations are held in server memory, so restarting the server ends live sessions. Uploaded slide images remain in `uploads/`; delete that directory when they are no longer needed. For access outside the local network, host the app on a public server and set `PUBLIC_BASE_URL` to its HTTPS address.
