@@ -3,4 +3,5 @@
 .empty-upload{position:absolute;inset:0;display:grid;place-items:center;z-index:1;color:#829597;font-size:13px;font-weight:700;pointer-events:none}.empty-upload label{display:flex;align-items:center;gap:10px;padding:15px 19px;border:1px solid #dce6e1;border-radius:9px;background:white;color:#3d7370;cursor:pointer;box-shadow:0 5px 20px #223d3814;pointer-events:auto}
 .tools{min-width:0}.eraser-size{display:flex;align-items:center;gap:5px;color:#5a7076;font-size:11px}.eraser-size input{width:80px;accent-color:#27866f}.tools .clear-page{width:auto;padding:0 7px;display:flex;gap:3px;font-size:11px;font-weight:700;white-space:nowrap}@media(max-width:600px){.eraser-size span{display:none}.eraser-size input{width:48px}.tools .clear-page{padding:0 3px}}
 .stage,.stage *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.presenter .stage{touch-action:none;overscroll-behavior:contain}
 .student-export{height:34px;width:34px;border:0;border-radius:6px;background:transparent;color:#5b7679;display:grid;place-items:center}.student-export:hover{background:#e8f2ee;color:#27866f}
