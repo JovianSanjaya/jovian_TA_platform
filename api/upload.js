@@ -1,7 +1,7 @@
 import { handleUpload } from '@vercel/blob/client';
 import { getRoom, json, failure } from './_lib.js';
 
-export default async function handler(request) {
+export async function POST(request) {
   if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
   try {
     const body = await request.json();

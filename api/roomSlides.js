@@ -1,6 +1,6 @@
 import { getRoom, saveRoom, publish, publicRoom, json, failure, originOf } from './_lib.js';
 
-export default async function handler(request) {
+export async function POST(request) {
   if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
   try {
     const id = new URL(request.url).searchParams.get('id')?.toUpperCase() || '';

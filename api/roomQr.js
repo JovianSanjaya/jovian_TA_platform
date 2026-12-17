@@ -1,7 +1,7 @@
 import QRCode from 'qrcode';
 import { getRoom, failure, originOf } from './_lib.js';
 
-export default async function handler(request) {
+export async function GET(request) {
   try {
     const id = new URL(request.url).searchParams.get('id')?.toUpperCase() || '';
     if (!await getRoom(id)) return new Response('Session not found', { status: 404 });
