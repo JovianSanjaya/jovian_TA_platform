@@ -23,6 +23,7 @@ export async function hostedUpload({ file, id, token, api, onProgress }) {
       try {
         return await upload(name, image, { access: 'public', handleUploadUrl: '/api/upload', clientPayload: JSON.stringify({ id, token }), multipart: image.size > 10 * 1024 * 1024, contentType: 'image/png', abortSignal: controller.signal });
       } catch (error) {
+        if (/private store|cannot use public access/i.test(error.message)) throw new Error('The connected Blob store is Private. Connect a Public Blob store to this Vercel project.');
         if (attempt === 1) throw new Error(`Slide ${index + 1} upload failed: ${error.message}`);
       } finally {
         clearTimeout(timeout);
