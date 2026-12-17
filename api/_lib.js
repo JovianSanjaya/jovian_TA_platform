@@ -3,7 +3,7 @@ import Redis from 'ioredis';
 let client;
 export function redis() {
   if (!process.env.REDIS_URL) throw new Error('REDIS_URL is not configured');
-  if (!client) client = new Redis(process.env.REDIS_URL, { maxRetriesPerRequest: null });
+  if (!client) client = new Redis(process.env.REDIS_URL, { connectTimeout: 5000, maxRetriesPerRequest: 1, retryStrategy: attempts => attempts < 2 ? 200 : null });
   return client;
 }
 
